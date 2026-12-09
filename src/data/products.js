@@ -1,0 +1,30 @@
+const photo = (id) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=85`;
+
+export const products = [
+  { id: 'bananas', name: 'Fresh Bananas', detail: '6 pieces', category: 'fruits', price: 42, originalPrice: 55, image: photo('photo-1571771894821-ce9b6c11b08e') },
+  { id: 'apples', name: 'Red Apples', detail: '4 pieces · 500 g', category: 'fruits', price: 139, originalPrice: 165, image: photo('photo-1560806887-1e4cd0b6cbd6') },
+  { id: 'oranges', name: 'Nagpur Oranges', detail: '4 pieces · 600 g', category: 'fruits', price: 72, image: photo('photo-1547514701-42782101795e') },
+  { id: 'tomatoes', name: 'Tomatoes', detail: '500 g', category: 'vegetables', price: 28, originalPrice: 35, image: photo('photo-1546094096-0df4bcaaa337') },
+  { id: 'potatoes', name: 'Potatoes', detail: '1 kg', category: 'vegetables', price: 34, image: photo('photo-1518977676601-b53f82aba655') },
+  { id: 'onions', name: 'Onions', detail: '1 kg', category: 'vegetables', price: 39, image: photo('photo-1508747703725-719777637510') },
+  { id: 'spinach', name: 'Baby Spinach', detail: '200 g', category: 'vegetables', price: 35, originalPrice: 45, image: photo('photo-1576045057995-568f588f82fb') },
+  { id: 'amul-milk', name: 'Amul Taaza Milk', detail: '500 ml', category: 'dairy', price: 29, image: photo('photo-1563636619-e9143da7973b') },
+  { id: 'curd', name: 'Mother Dairy Curd', detail: '400 g', category: 'dairy', price: 38, originalPrice: 45, image: photo('photo-1488477181946-6428a0291777') },
+  { id: 'eggs', name: 'Eggs', detail: '6 pieces', category: 'dairy', price: 72, image: photo('photo-1518569656558-1f25e69d93d7') },
+  { id: 'paneer', name: 'Paneer', detail: '200 g', category: 'dairy', price: 89, originalPrice: 105, image: photo('photo-1486297678162-eb2a19b0a32d') },
+  { id: 'butter', name: 'Amul Butter', detail: '100 g', category: 'dairy', price: 58, image: photo('photo-1589985270826-4b7bb135bc9d') },
+  { id: 'chips', name: "Lay's Classic Salted Chips", detail: '52 g', category: 'snacks', price: 20, image: photo('photo-1573080496219-bb080dd4f877') },
+  { id: 'biscuits', name: 'Butter Biscuits', detail: '200 g', category: 'snacks', price: 45, originalPrice: 55, image: photo('photo-1558961363-fa8fdf82db35') },
+  { id: 'maggi', name: 'Maggi Masala Noodles', detail: 'Pack of 4', category: 'snacks', price: 56, image: photo('photo-1569718212165-3a8278d5f624') },
+  { id: 'chocolate', name: 'Dark Chocolate Bites', detail: '100 g', category: 'snacks', price: 99, image: photo('photo-1511381939415-e44015466834') },
+  { id: 'cola', name: 'Coca-Cola', detail: '750 ml', category: 'beverages', price: 40, image: photo('photo-1554866585-cd94860890b7') },
+  { id: 'juice', name: 'Orange Juice', detail: '1 L', category: 'beverages', price: 110, originalPrice: 125, image: photo('photo-1600271886742-f049cd451bba') },
+  { id: 'water', name: 'Himalayan Water', detail: '1 L', category: 'beverages', price: 25, image: photo('photo-1564419320461-6870880221ad') },
+  { id: 'bread', name: 'Brown Bread', detail: '400 g', category: 'bakery', price: 48, originalPrice: 55, image: photo('photo-1509440159596-0249088772ff') },
+  { id: 'croissant', name: 'Butter Croissants', detail: '2 pieces', category: 'bakery', price: 85, image: photo('photo-1555507036-ab1f4038808a') },
+  { id: 'shampoo', name: 'Daily Nourish Shampoo', detail: '180 ml', category: 'personal-care', price: 129, originalPrice: 149, image: photo('photo-1608248543803-ba4f8c70ae0b') },
+  { id: 'handwash', name: 'Gentle Hand Wash', detail: '250 ml', category: 'personal-care', price: 89, image: photo('photo-1600857544200-b2f666a9a2ec') },
+  { id: 'rice', name: 'Everyday Basmati Rice', detail: '1 kg', category: 'household', price: 119, originalPrice: 139, image: photo('photo-1586201375761-83865001e31c') },
+  { id: 'atta', name: 'Whole Wheat Atta', detail: '1 kg', category: 'household', price: 62, image: photo('photo-1627485937980-221c88ac04f9') },
+];

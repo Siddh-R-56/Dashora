@@ -1,0 +1,58 @@
+export const categories = [
+  {
+    id: 'fruits',
+    name: 'Fruits',
+    note: 'Picked today',
+    image: 'photo-1571771894821-ce9b6c11b08e',
+    tone: 'peach',
+  },
+  {
+    id: 'vegetables',
+    name: 'Vegetables',
+    note: 'Farm fresh',
+    image: 'photo-1540420773420-3366772f4999',
+    tone: 'green',
+  },
+  {
+    id: 'dairy',
+    name: 'Dairy & Eggs',
+    note: 'Everyday fresh',
+    image: 'photo-1563636619-e9143da7973b',
+    tone: 'cream',
+  },
+  {
+    id: 'snacks',
+    name: 'Snacks',
+    note: 'Little cravings',
+    image: 'photo-1573080496219-bb080dd4f877',
+    tone: 'lilac',
+  },
+  {
+    id: 'beverages',
+    name: 'Beverages',
+    note: 'Sip something good',
+    image: 'photo-1600271886742-f049cd451bba',
+    tone: 'blue',
+  },
+  {
+    id: 'bakery',
+    name: 'Bakery',
+    note: 'Warm & lovely',
+    image: 'photo-1509440159596-0249088772ff',
+    tone: 'sand',
+  },
+  {
+    id: 'personal-care',
+    name: 'Personal Care',
+    note: 'Your daily ritual',
+    image: 'photo-1608248543803-ba4f8c70ae0b',
+    tone: 'pink',
+  },
+  {
+    id: 'household',
+    name: 'Home Essentials',
+    note: 'The little things',
+    image: 'photo-1556228720-195a672e8a03',
+    tone: 'blue',
+  },
+];
