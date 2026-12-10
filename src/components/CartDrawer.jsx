@@ -3,12 +3,14 @@ import { ArrowRight, ShoppingBag, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { products } from '../data/products.js';
 import { useCart } from '../context/CartContext.jsx';
+import { useProducts } from '../context/ProductContext.jsx';
 import { formatCurrency } from '../utils/formatCurrency.js';
 import { getDeliveryFee } from '../utils/cartUtils.js';
 import CartItem from './CartItem.jsx';
 
 export default function CartDrawer({ open, onClose }) {
   const { items, subtotal, total, count } = useCart();
+  const { products: liveProducts } = useProducts();
   const deliveryFee = getDeliveryFee(subtotal);
 
   return (
@@ -26,7 +28,7 @@ export default function CartDrawer({ open, onClose }) {
                 <div className="cart-delivery-note"><span>✦</span> You’re one quick trip away from happy.</div>
                 <div className="cart-items-list">
                   {items.map((item) => {
-                    const product = products.find((entry) => entry.id === item.id);
+                    const product = liveProducts.find((entry) => entry.id === item.id) || products.find((entry) => entry.id === item.id);
                     return product ? <CartItem key={item.id} item={item} product={product} /> : null;
                   })}
                 </div>

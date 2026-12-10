@@ -1,5 +1,6 @@
 import { MapPin, ShoppingBag, UserRound } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import BrandMark from './BrandMark.jsx';
 import SearchBar from './SearchBar.jsx';
@@ -21,6 +22,7 @@ export default function Header({ search, onSearch, onCartOpen }) {
         <span className="profile-indicator" aria-label="Profile features are planned for a future version" title="Profile features coming soon">
           <UserRound size={20} />
         </span>
+        <Link className="admin-nav-link" to="/admin">Admin</Link>
         <button className="cart-button" type="button" onClick={onCartOpen} aria-label={`Open cart, ${count} items`}>
           <ShoppingBag size={19} />
           <span>Cart</span>

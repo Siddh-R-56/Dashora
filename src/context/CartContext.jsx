@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { products } from '../data/products.js';
 import { getCartCount, getCartSubtotal, getCartTotal } from '../utils/cartUtils.js';
+import { useProducts } from './ProductContext.jsx';
 
 const CartContext = createContext(null);
 const STORAGE_KEY = 'dashora-cart-v1';
@@ -22,6 +23,7 @@ function readCart() {
 }
 
 export function CartProvider({ children }) {
+  const { products: liveProducts } = useProducts();
   const [items, setItems] = useState(readCart);
 
   useEffect(() => {
@@ -32,8 +34,8 @@ export function CartProvider({ children }) {
     () => ({
       items,
       count: getCartCount(items),
-      subtotal: getCartSubtotal(items, products),
-      total: getCartTotal(items, products),
+      subtotal: getCartSubtotal(items, liveProducts),
+      total: getCartTotal(items, liveProducts),
       addItem(id) {
         if (!products.some((product) => product.id === id)) return;
         setItems((current) => {
@@ -59,7 +61,7 @@ export function CartProvider({ children }) {
         setItems([]);
       },
     }),
-    [items],
+    [items, liveProducts],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

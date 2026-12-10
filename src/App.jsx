@@ -6,6 +6,7 @@ import CartDrawer from './components/CartDrawer.jsx';
 import Checkout from './pages/Checkout.jsx';
 import Home from './pages/Home.jsx';
 import OrderConfirmation from './pages/OrderConfirmation.jsx';
+import AdminDashboard from './admin/AdminDashboard.jsx';
 
 export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/" element={<Home search={search} onSearch={setSearch} />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-confirmation" element={<OrderConfirmation />} />
+          <Route path="/admin" element={<AdminDashboard />} />
           <Route path="*" element={<Home search={search} onSearch={setSearch} />} />
         </Routes>
       </main>

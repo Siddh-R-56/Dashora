@@ -6,11 +6,15 @@ import { useCart } from '../context/CartContext.jsx';
 import { formatCurrency } from '../utils/formatCurrency.js';
 import { getDeliveryFee } from '../utils/cartUtils.js';
 import ImageWithFallback from '../components/ImageWithFallback.jsx';
+import { apiRequest } from '../services/api.js';
+import { useProducts } from '../context/ProductContext.jsx';
 
 export default function Checkout() {
   const { items, subtotal, total, clearCart } = useCart();
+  const { products: liveProducts } = useProducts();
   const navigate = useNavigate();
   const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   if (!items.length) {
     return (
@@ -28,7 +32,7 @@ export default function Checkout() {
 
   const deliveryFee = getDeliveryFee(subtotal);
 
-  const placeOrder = (event) => {
+  const placeOrder = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get('name') || '').trim();
@@ -47,18 +51,26 @@ export default function Checkout() {
       return;
     }
 
-    const order = {
-      id: `DA-${Date.now().toString().slice(-7)}`,
-      name,
-      address,
-      items: items.map((item) => ({ ...item })),
-      total,
-      placedAt: new Date().toISOString(),
-    };
     setFormError('');
-    localStorage.setItem('dashora-last-order-v1', JSON.stringify(order));
-    clearCart();
-    navigate('/order-confirmation', { state: { order } });
+    setSubmitting(true);
+    try {
+      const { order } = await apiRequest('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          name,
+          phone,
+          address,
+          items: items.map(({ id, quantity }) => ({ id, quantity })),
+        }),
+      });
+      localStorage.setItem('dashora-last-order-v1', JSON.stringify(order));
+      clearCart();
+      navigate('/order-confirmation', { state: { order } });
+    } catch (requestError) {
+      setFormError(requestError.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -75,13 +87,13 @@ export default function Checkout() {
           </section>
           <section className="demo-notice"><ShieldCheck size={19} /><div><strong>Safe, simple demo checkout</strong><p>No payment is collected and no real delivery is created.</p></div></section>
           {formError && <p className="form-error" role="alert">{formError}</p>}
-          <button className="button button-lime place-order-button" type="submit">Place demo order <ArrowRight size={17} /></button>
+          <button className="button button-lime place-order-button" type="submit" disabled={submitting}>{submitting ? 'Placing order…' : 'Place demo order'} {!submitting && <ArrowRight size={17} />}</button>
         </form>
 
         <aside className="order-summary">
           <div className="summary-title"><h2>Your little haul</h2><span>{items.reduce((count, item) => count + item.quantity, 0)} items</span></div>
           <div className="summary-products">{items.map((item) => {
-            const product = products.find((entry) => entry.id === item.id);
+            const product = liveProducts.find((entry) => entry.id === item.id) || products.find((entry) => entry.id === item.id);
             return product ? <div className="summary-product" key={item.id}><ImageWithFallback src={product.image} alt="" /><span><strong>{product.name}</strong><small>{item.quantity} × {formatCurrency(product.price)}</small></span><b>{formatCurrency(product.price * item.quantity)}</b></div> : null;
           })}</div>
           <div className="summary-lines"><div><span>Subtotal</span><span>{formatCurrency(subtotal)}</span></div><div><span>Delivery</span><span>{deliveryFee ? formatCurrency(deliveryFee) : <b className="free-label">FREE</b>}</span></div><div className="summary-total"><strong>Total to pay</strong><strong>{formatCurrency(total)}</strong></div></div>

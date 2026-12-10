@@ -31,7 +31,9 @@ export default function OrderConfirmation() {
         <div className="confirmation-delivery"><Clock3 size={19} /><span><strong>Estimated delivery: 10 minutes</strong><small>Just for this demo — no delivery is actually scheduled.</small></span></div>
         <div className="confirmation-items">{(order.items || []).map((item) => {
           const product = products.find((entry) => entry.id === item.id);
-          return product ? <div key={item.id}><span>{item.quantity} × {product.name}</span><strong>{formatCurrency(product.price * item.quantity)}</strong></div> : null;
+          const name = item.name || product?.name;
+          const price = item.price ?? product?.price;
+          return name && price !== undefined ? <div key={item.id}><span>{item.quantity} × {name}</span><strong>{formatCurrency(price * item.quantity)}</strong></div> : null;
         })}</div>
         <div className="confirmation-total"><span>Order total</span><strong>{formatCurrency(order.total || 0)}</strong></div>
         <div className="demo-disclaimer">Demo only · No payment was taken · No real order or delivery was created</div>

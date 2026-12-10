@@ -1,11 +1,12 @@
 import { ArrowRight, PackageOpen } from 'lucide-react';
-import { products as allProducts } from '../data/products.js';
 import { categories } from '../data/categories.js';
 import { useCart } from '../context/CartContext.jsx';
+import { useProducts } from '../context/ProductContext.jsx';
 import ProductCard from './ProductCard.jsx';
 
 export default function ProductSection({ search, category, onClear }) {
   const { items } = useCart();
+  const { products: allProducts, loading, error, reload } = useProducts();
   const normalizedSearch = search.trim().toLowerCase();
   const selectedCategory = categories.find((entry) => entry.id === category);
   const visibleProducts = allProducts.filter((product) => {
@@ -30,7 +31,15 @@ export default function ProductSection({ search, category, onClear }) {
         <div><span className="eyebrow">{normalizedSearch ? 'THE GOOD STUFF, FOUND' : 'LOVED BY YOUR NEIGHBOURS'}</span><h2 id="product-title">{title}</h2></div>
         {category && <button className="text-button" type="button" onClick={onClear}>View all <ArrowRight size={15} /></button>}
       </div>
-      {visibleProducts.length ? (
+      {loading ? (
+        <div className="empty-search" role="status"><p>Fresh picks are on their way…</p></div>
+      ) : error ? (
+        <div className="empty-search" role="alert">
+          <h3>We couldn’t load the catalogue</h3>
+          <p>{error}</p>
+          <button className="button button-dark" type="button" onClick={reload}>Try again</button>
+        </div>
+      ) : visibleProducts.length ? (
         <div className="product-grid">
           {visibleProducts.map((product) => (
             <ProductCard
